@@ -6189,6 +6189,114 @@
     color: var(--ml-text-secondary, #a9b3c1) !important;
   }
 
+  /* ---- Metrics hub (/metricas/negocio, /metricas/stock-full) --------------
+     MEASURED 2026-12-09: 17 light slabs. The header band
+     `.metrics-header.sc-header-compound` is rgb(229,229,229) 1908x164, the
+     toolbar `.sc-metrics-toolbar-container` rgb(245,245,245), and the KPI grid
+     is 12 `.metrics-amount-container` cards at rgb(255,255,255) 286x80.
+     Tab titles score 1.02-2.89 and `.metrics-progress-pill__text` 1.23.
+     /metricas/desempeno-envios already measured 0/0 with no extra rules. */
+  [class*="metrics-header"],
+  [class*="sc-metrics-toolbar"],
+  [class*="metrics-amount-container"],
+  [class*="metrics-tab"],
+  [class*="metrics-progress-pill"],
+  [class*="metrics-header__live"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    border-color: var(--ml-border) !important;
+  }
+  [class*="metrics-header"],
+  [class*="metrics-amount-container"],
+  [class*="metrics-tab"],
+  [class*="metrics-progress-pill"],
+  [class*="metrics-"] [class*="title"],
+  [class*="metrics-"] [class*="text"],
+  [class*="metrics-"] [class*="label"] {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  /* Inactive tabs and helper lines stay secondary. */
+  [class*="metrics-tab"]:not([class*="active"]):not([class*="selected"]),
+  [class*="metrics-progress-pill"] {
+    color: var(--ml-text-secondary, #a9b3c1) !important;
+  }
+  /* The KPI grid wrapper is a separate rgb(237,237,237) band. */
+  [class*="metrics-amount-container"] {
+    border-radius: 6px;
+  }
+  .sc-metrics-toolbar-container ~ div,
+  [class*="sc-metrics"] > div {
+    background-color: transparent !important;
+  }
+
+  /* Remaining metrics-hub leftovers:
+     - the KPI grid wrapper is a class-less DIV rgb(237,237,237) 1200x206 that
+       only contains `.metrics-amount-container` cards -> reach it by :has().
+     - `.metrics-header__live` keeps an unclassed <span> at rgba(0,0,0,.95).
+     - "Mostrar más" is an `.andes-expandable-section__simple-trigger` painted
+       rgb(255,255,255); `.andes-dropdown__trigger-content` rgb(234,234,234). */
+  div:has(> .metrics-amount-container),
+  div:has(> [class*="metrics-amount-container"]) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  [class*="metrics-header__live"] span:not([class]),
+  [class*="metrics-header"] span:not([class]) {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  .andes-expandable-section__simple-trigger,
+  [class*="andes-expandable-section"] [class*="trigger"],
+  .andes-dropdown__trigger-content,
+  [class*="andes-dropdown__trigger"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: var(--ml-border) !important;
+  }
+
+  /* The KPI grid wrapper is a class-less DIV that is a direct child of
+     `.andes-expandable-section` (a :has() from the card does not reach it
+     because `.metrics-amount-expandible__container` sits in between). */
+  .andes-expandable-section > div,
+  [class*="andes-expandable-section"] > div:not([class]) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  /* One dropdown trigger is still rgb(234,234,234): widen the rule so the
+     repeated-class form wins even when the widget re-renders. */
+  .andes-dropdown__trigger-content.andes-dropdown__trigger-content,
+  .andes-dropdown__trigger-content.andes-dropdown__trigger-content.andes-dropdown__trigger-content {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* ---- Metrics: Full stock (/metricas/stock-full) -------------------------
+     MEASURED 2026-12-09: two `.new-card-ipi__message-container` strips at
+     rgb(245,245,245) 340x60 carrying the light `.new-card-ipi__message-text`
+     (1.13); plus `.banner-churn__description` and `.bullet-chart__footer-label`
+     which keep MELI's near-black (1.23) on our dark cards. */
+  [class*="new-card-ipi__message-container"],
+  [class*="new-card-ipi"],
+  [class*="bullet-chart"],
+  [class*="banner-churn"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  [class*="new-card-ipi__message-text"],
+  [class*="banner-churn__description"],
+  [class*="bullet-chart__footer-label"],
+  [class*="bullet-chart"] [class*="label"] {
+    color: var(--ml-text-secondary, #a9b3c1) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
   /* ===== 98-late-fixes.css ===== */
   /* ============================================================================
      98-late-fixes.css — third verification pass.
