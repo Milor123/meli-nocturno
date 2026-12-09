@@ -4372,6 +4372,20 @@
     color: var(--ml-text-primary) !important;
   }
 
+  /* ---- TextFragment / Copy (post-purchase pages) ---------------------------
+     MEASURED ON /post-purchase/post-sales (2026-12-09): the order-detail
+     fragments (`styles__TextFragment-sc-1g5908o-*` "Código de autorización
+     para...", the code itself) and the `styles__Copy-sc-1ow491o-*` order
+     numbers compute rgba(0,0,0,.9) / rgba(0,0,0,.55) on dark cards. Same
+     treatment as Paragraph: name-prefix selectors, no hashes. */
+  [class*="styles__TextFragment"],
+  [class*="styles__Copy"] {
+    color: var(--ml-text-primary) !important;
+  }
+  [class*="styles__Copy"] {
+    color: var(--ml-text-secondary) !important;
+  }
+
   /* ===== 94-support.css ===== */
   /* ============================================================================
      94-support.css — Consumer Support / "Mi Meli" pages
@@ -5256,6 +5270,13 @@
   [class*="andes-segment"][class*="--active"] {
     background-color: var(--ml-blue-tint) !important;
     color: var(--ml-blue) !important;
+  }
+  /* Language switcher options: the titles were light on the options' WHITE
+     background (ratio 1.23) -- paint the option rows themselves. */
+  [class*="nav-user-menu-language-switcher__option"],
+  .nav-user-menu-language-switcher__option {
+    background-color: var(--ml-surface-3, #262c35) !important;
+    background-image: none !important;
   }
 
   /* ===== 97-seller.css ===== */

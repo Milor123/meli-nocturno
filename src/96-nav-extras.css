@@ -153,3 +153,10 @@
   background-color: var(--ml-blue-tint) !important;
   color: var(--ml-blue) !important;
 }
+/* Language switcher options: the titles were light on the options' WHITE
+   background (ratio 1.23) -- paint the option rows themselves. */
+[class*="nav-user-menu-language-switcher__option"],
+.nav-user-menu-language-switcher__option {
+  background-color: var(--ml-surface-3, #262c35) !important;
+  background-image: none !important;
+}

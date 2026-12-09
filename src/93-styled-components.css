@@ -145,3 +145,17 @@ div[role="search"] {
   border-color: var(--ml-border) !important;
   color: var(--ml-text-primary) !important;
 }
+
+/* ---- TextFragment / Copy (post-purchase pages) ---------------------------
+   MEASURED ON /post-purchase/post-sales (2026-12-09): the order-detail
+   fragments (`styles__TextFragment-sc-1g5908o-*` "Código de autorización
+   para...", the code itself) and the `styles__Copy-sc-1ow491o-*` order
+   numbers compute rgba(0,0,0,.9) / rgba(0,0,0,.55) on dark cards. Same
+   treatment as Paragraph: name-prefix selectors, no hashes. */
+[class*="styles__TextFragment"],
+[class*="styles__Copy"] {
+  color: var(--ml-text-primary) !important;
+}
+[class*="styles__Copy"] {
+  color: var(--ml-text-secondary) !important;
+}
