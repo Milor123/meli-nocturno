@@ -5398,6 +5398,45 @@ div.loyalty,
   border-color: var(--ml-border) !important;
 }
 
+/* ---- Overview cards on /resumen (v1.0.16 round) -------------------------
+   MEASURED ON /resumen (2026-12-09): three near-white surfaces survived the
+   global pass, all inside module/recommendation cards:
+
+   1. `.thumbnail-description` -- the little product chip under a
+      recommendation (e.g. "Cera De Abeja Para Madera"). White slab 207x54
+      with our light label on top = ratio 2.12. The chip sits on
+      `.andes-card__content` (already dark), so only the chip is repainted.
+
+   2. `.tasks-card__fallback-container .fallback` -- the "pricing automation
+      task" placeholder card, rgb(245,245,245) slab with dark andes
+      typography inside. Repainted to surface-2.
+
+   3. `.andes-charts-line` chart -- the SVG carries <rect fill="#ffffff">
+      as a PRESENTATION ATTRIBUTE (the plot background). Presentation
+      attributes lose to CSS, so one rule themes every chart at once. */
+
+.thumbnail-description,
+[class*="thumbnail-description"] {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+  border-color: var(--ml-border, #2f3742) !important;
+}
+
+.tasks-card__fallback-container .fallback,
+[class*="tasks-card__fallback"] .fallback,
+[class*="tasks-card__fallback-container"] {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+}
+
+/* chart plot background: presentation attribute on <rect> inside the svg */
+.andes-charts-line svg rect[fill="#ffffff"],
+.andes-charts-line svg rect[fill="#fff"],
+[class*="andes-charts"] svg rect[fill="#ffffff"],
+[class*="andes-charts"] svg rect[fill="#fff"] {
+  fill: var(--ml-surface-2, #1f242c) !important;
+}
+
 /* ===== 98-late-fixes.css ===== */
 /* ============================================================================
    98-late-fixes.css — third verification pass.
