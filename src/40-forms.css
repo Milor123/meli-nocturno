@@ -247,8 +247,26 @@ select option {
   background-color: var(--ml-red-tint) !important;
   color: var(--ml-red) !important;
 }
+/* Badge content must inherit the badge's own colour, BUT a filled badge
+   (accent/loud variants) needs MELI's on-fill token. Inheriting there turns
+   the label into our light body text on a blue pill: measured 2.95.
+   MELI stacks extra modifiers (--pill, --large, --rounded-bottom-right) next
+   to --accent, so this cannot enumerate variants: it excludes the quiet ones
+   and gives every other badge the on-fill colour. */
 .andes-badge__content {
   color: inherit !important;
+}
+.andes-badge:not(.andes-badge--neutral):not(.andes-badge--quiet):not(.andes-badge--light):not(.andes-badge--outline) .andes-badge__content,
+.andes-badge--accent .andes-badge__content,
+.andes-badge--loud .andes-badge__content,
+.andes-badge--danger .andes-badge__content,
+.andes-badge--error .andes-badge__content,
+.andes-badge--success .andes-badge__content,
+.andes-badge__content[class*="badge-content"],
+[class*="andes-badge--accent"] .andes-badge__content,
+[class*="andes-badge--loud"] .andes-badge__content {
+  color: var(--andes-color-text-on-fill-on-badge, #ffffff) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 /* MELI "polylabel" pills: green shipping pill and its variants.
@@ -421,4 +439,15 @@ select option {
 .andes-modal [class*="thumbnail"],
 .andes-modal [class*="logo"] {
   background-color: var(--ml-surface-2, #1f242c) !important;
+}
+
+/* A filled badge's own text nodes must follow the badge, not our body token:
+   `<span>Compitiendo</span>` inside `.andes-badge__content` computed our
+   light primary (2.95) while the content itself was already white. */
+.andes-badge__content span:not([class]),
+.andes-badge__content p:not([class]),
+.andes-badge__content div:not([class]),
+[class*="andes-badge__content"] span:not([class]) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
 }

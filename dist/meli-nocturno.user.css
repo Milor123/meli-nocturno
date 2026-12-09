@@ -1279,8 +1279,26 @@
     background-color: var(--ml-red-tint) !important;
     color: var(--ml-red) !important;
   }
+  /* Badge content must inherit the badge's own colour, BUT a filled badge
+     (accent/loud variants) needs MELI's on-fill token. Inheriting there turns
+     the label into our light body text on a blue pill: measured 2.95.
+     MELI stacks extra modifiers (--pill, --large, --rounded-bottom-right) next
+     to --accent, so this cannot enumerate variants: it excludes the quiet ones
+     and gives every other badge the on-fill colour. */
   .andes-badge__content {
     color: inherit !important;
+  }
+  .andes-badge:not(.andes-badge--neutral):not(.andes-badge--quiet):not(.andes-badge--light):not(.andes-badge--outline) .andes-badge__content,
+  .andes-badge--accent .andes-badge__content,
+  .andes-badge--loud .andes-badge__content,
+  .andes-badge--danger .andes-badge__content,
+  .andes-badge--error .andes-badge__content,
+  .andes-badge--success .andes-badge__content,
+  .andes-badge__content[class*="badge-content"],
+  [class*="andes-badge--accent"] .andes-badge__content,
+  [class*="andes-badge--loud"] .andes-badge__content {
+    color: var(--andes-color-text-on-fill-on-badge, #ffffff) !important;
+    -webkit-text-fill-color: currentColor !important;
   }
 
   /* MELI "polylabel" pills: green shipping pill and its variants.
@@ -1453,6 +1471,17 @@
   .andes-modal [class*="thumbnail"],
   .andes-modal [class*="logo"] {
     background-color: var(--ml-surface-2, #1f242c) !important;
+  }
+
+  /* A filled badge's own text nodes must follow the badge, not our body token:
+     `<span>Compitiendo</span>` inside `.andes-badge__content` computed our
+     light primary (2.95) while the content itself was already white. */
+  .andes-badge__content span:not([class]),
+  .andes-badge__content p:not([class]),
+  .andes-badge__content div:not([class]),
+  [class*="andes-badge__content"] span:not([class]) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
   }
 
   /* ===== 50-coverage.css ===== */
@@ -5743,20 +5772,14 @@
   /* ---- Listing extras: badges, skeletons, speedometer ----------------------
      MEASURED ON /publicaciones/listado (2026-12-09):
      1. `.andes-badge__content` inside `sll-*` pills computes
-        rgba(0,0,0,.9) -- our generic `[class*="sll-"] span { inherit }`
-        loses to a sheet rule on the badge content; pin it here.
+        rgba(0,0,0,.9) -- that is now handled by the badge rule in
+        `40-forms.css`, which separates neutral badges (`inherit`) from filled
+        ones (`--andes-color-text-on-fill`). Do NOT re-add an `inherit` pin
+        here: it wins on specificity and turns the filled pills back to our
+        light body text on blue (measured 2.95).
      2. Skeleton rows (`sll-list-text-line__skeleton-label`) show real
         values at rgba(0,0,0,.25) on dark during load: ratio 1.23.
      3. `.reputation-speedometer__value/__label` at rgba(0,0,0,.25). */
-  /* Repeated class beats MELI's pill rule (`.andes-badge--pill
-     .andes-badge__content span`, 0,3,0) that our single-class !important
-     lost to: five classes = (0,5,0). */
-  .andes-badge__content.andes-badge__content.andes-badge__content.andes-badge__content.andes-badge__content,
-  .andes-badge__content.andes-badge__content span.andes-badge__content span,
-  [class*="andes-badge--pill"] [class*="__content"] span {
-    color: inherit !important;
-    -webkit-text-fill-color: currentColor !important;
-  }
 
   [class*="sll-list-text-line__skeleton-label"],
   [class*="sll-list-text-line__skeleton-label"] * {
@@ -6308,6 +6331,75 @@
   [class*="bullet-chart__footer-label"],
   [class*="bullet-chart"] [class*="label"] {
     color: var(--ml-text-secondary, #a9b3c1) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* ---- Sales preferences (/preferencias-de-venta) ------------------------
+     MEASURED 2026-12-09: 20 `.sc-settings-row` slabs at rgb(255,255,255)
+     750x113 and two `.andes-floating-menu` panels. `.sc-settings-label--disabled`
+     ("No disponible") is rgb(191,191,191) on white = 1.84. */
+  [class*="sc-settings-row"],
+  [class*="sc-settings-card"],
+  [class*="sc-settings-section"],
+  .andes-floating-menu,
+  [class*="andes-floating-menu"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    border-color: var(--ml-border) !important;
+  }
+  [class*="sc-settings-row"] [class*="label"],
+  [class*="sc-settings-row"] [class*="title"],
+  [class*="sc-settings-row"] [class*="text"],
+  [class*="sc-settings"] [class*="label"],
+  [class*="sc-settings"] [class*="title"] {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  [class*="sc-settings-label--disabled"],
+  [class*="sc-settings"] [class*="description"] {
+    color: var(--ml-text-disabled, #5a6472) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Virtualised listing rows render twice: the settled rows compute correctly,
+     but the rows still hydrating keep rgba(0,0,0,.25) on our dark surface
+     (measured 26 nodes at 1.23 on /publicaciones/listado, y=767+). The existing
+     [class*="sll-"] span/p rule loses to a vendored sheet that pins .25, so
+     these two selectors need the repeated-class form. */
+  .sll-list-no-wrap.sll-list-no-wrap,
+  [class*="sll-list-no-wrap"][class*="sll-list-no-wrap"],
+  .reputation-speedometer__value.reputation-speedometer__value,
+  .reputation-speedometer__label.reputation-speedometer__label,
+  [class*="reputation-speedometer__value"][class*="reputation-speedometer"],
+  [class*="reputation-speedometer__label"][class*="reputation-speedometer"] {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  .reputation-speedometer__value.reputation-speedometer__value,
+  [class*="reputation-speedometer__value"][class*="reputation-speedometer"] {
+    color: var(--ml-green, #34d17a) !important;
+  }
+
+  /* Same hydrating rows: the labels are class-less <span> ("Con cuotas",
+     "Pagas", "Envio a cargo del comprador"). Anchor on the row container. */
+  [class*="sll-list-cell"] span:not([class]),
+  [class*="sll-list-row"] span:not([class]),
+  [class*="sll-list"] span:not([class]),
+  [class*="sll-list"] p:not([class]),
+  [class*="sc-list-row"] span:not([class]) {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  /* Badge internals must NOT take the rule above: a filled Andes badge expects
+     the light on-fill colour, and our body token measures 2.95 on its blue.
+     Higher specificity (0,3,1) so it wins over the (0,2,1) rule above. */
+  [class*="sll-list"] [class*="andes-badge"] .andes-badge__content span,
+  [class*="sll-list"] [class*="andes-badge"] .andes-badge__content p,
+  [class*="sll-list"] [class*="andes-badge"] .andes-badge__content div,
+  [class*="sll-list"] [class*="andes-badge"] span:not([class]),
+  [class*="sll-list"] [class*="andes-badge"] p:not([class]) {
+    color: inherit !important;
     -webkit-text-fill-color: currentColor !important;
   }
 
