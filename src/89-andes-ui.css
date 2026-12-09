@@ -405,3 +405,14 @@ main {
   color: var(--ml-text-primary, #e3e8ef) !important;
   -webkit-text-fill-color: var(--ml-text-primary, #e3e8ef) !important;
 }
+
+/* Andes screen-reader-only helper text. MELI leaves it as
+   `rgba(0,0,0,.55)`; it is clipped to 1px, but some widgets (autopricing
+   headers) unclip it and it becomes a visible dark speck on our surfaces.
+   Accessibility tooling also reads it, so give it the muted token. */
+.andes-visually-hidden,
+[class*="visually-hidden"],
+[class*="visuallyHidden"] {
+  color: var(--ml-text-muted, #7c8794) !important;
+  -webkit-text-fill-color: currentColor !important;
+}

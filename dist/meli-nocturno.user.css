@@ -3563,6 +3563,17 @@
     -webkit-text-fill-color: var(--ml-text-primary, #e3e8ef) !important;
   }
 
+  /* Andes screen-reader-only helper text. MELI leaves it as
+     `rgba(0,0,0,.55)`; it is clipped to 1px, but some widgets (autopricing
+     headers) unclip it and it becomes a visible dark speck on our surfaces.
+     Accessibility tooling also reads it, so give it the muted token. */
+  .andes-visually-hidden,
+  [class*="visually-hidden"],
+  [class*="visuallyHidden"] {
+    color: var(--ml-text-muted, #7c8794) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
   /* ===== 90-account.css ===== */
   /* ============================================================================
      90-account.css — seller hub (vendedores.mercadolibre.com.co), my account,
@@ -5713,6 +5724,195 @@
 
   .andes-checkbox__input:checked::after {
     border-color: var(--ml-blue-fill, #3483fa) !important;
+  }
+
+  /* ---- Listing extras: badges, skeletons, speedometer ----------------------
+     MEASURED ON /publicaciones/listado (2026-12-09):
+     1. `.andes-badge__content` inside `sll-*` pills computes
+        rgba(0,0,0,.9) -- our generic `[class*="sll-"] span { inherit }`
+        loses to a sheet rule on the badge content; pin it here.
+     2. Skeleton rows (`sll-list-text-line__skeleton-label`) show real
+        values at rgba(0,0,0,.25) on dark during load: ratio 1.23.
+     3. `.reputation-speedometer__value/__label` at rgba(0,0,0,.25). */
+  /* Repeated class beats MELI's pill rule (`.andes-badge--pill
+     .andes-badge__content span`, 0,3,0) that our single-class !important
+     lost to: five classes = (0,5,0). */
+  .andes-badge__content.andes-badge__content.andes-badge__content.andes-badge__content.andes-badge__content,
+  .andes-badge__content.andes-badge__content span.andes-badge__content span,
+  [class*="andes-badge--pill"] [class*="__content"] span {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  [class*="sll-list-text-line__skeleton-label"],
+  [class*="sll-list-text-line__skeleton-label"] * {
+    color: var(--ml-text-muted, #7c8794) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  [class*="reputation-speedometer__value"],
+  [class*="reputation-speedometer__label"] {
+    color: var(--ml-text-muted, #7c8794) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* ---- Listing chrome: sticky header, scroll shadows, skeletons,
+     notifications panel ------------------------------------------------------
+     MEASURED ON /publicaciones/listado (2026-12-09) with a paint sweep:
+     - `.sll-list-header-cell::before` paints rgb(237,237,237) (sticky column
+       headers), `.sc-scroll-stacked__content-wrapper::before` rgb(245,245,245)
+       (scroll shadow strip);
+     - `.sc-skeleton--shimmer` bars render near-white (loading placeholders);
+     - `.notifications-panel__content` is the big white panel (376x991) behind
+       the bell -- same popover family as the rest of the nav.
+     Product thumbnails keep their light letterbox ON PURPOSE (--ml-thumb-plate
+     in 98-late-fixes.css): a dark frame around a product photo reads as a hole. */
+
+  [class*="sll-list-header-cell"]::before,
+  [class*="sc-scroll-stacked__content-wrapper"]::before,
+  [class*="sc-scroll-stacked__content-wrapper"]::after {
+    background-color: var(--ml-surface-1, #181c22) !important;
+    background-image: none !important;
+  }
+
+  [class*="sc-skeleton"]::before,
+  [class*="sc-skeleton"]::after,
+  [class*="sc-skeleton"] {
+    background-image: linear-gradient(var(--ml-surface-3, #262c35), var(--ml-surface-3, #262c35)) !important;
+    background-color: transparent !important;
+  }
+
+  .notifications-panel__content,
+  [class*="notifications-panel__content"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+  }
+
+  /* ---- Auto-pricing hub (sc-autopricing-*) ---------------------------------
+     MEASURED ON /publicaciones/listado/precios (2026-12-09): the whole
+     auto-pricing view sits on `.sc-autopricing { background:
+     rgb(245,245,245) }` and every `.sc-autopricing-row` is a white
+     rgb(255,255,255) card -- 16 low-contrast nodes in one family. */
+  .sc-autopricing,
+  [class*="sc-autopricing"]:not([class*="__"]) {
+    background-color: var(--ml-surface-0, #12151a) !important;
+    background-image: none !important;
+  }
+
+  .sc-autopricing-row,
+  [class*="sc-autopricing-row"] {
+    background-color: var(--ml-surface-1, #181c22) !important;
+    background-image: none !important;
+  }
+
+  /* Two more autopricing pieces: the list header bar is rgb(229,229,229) and
+     the SKU copy-button computes rgba(0,0,0,.55). */
+  .sc-autopricing-list__header,
+  [class*="sc-autopricing-list__header"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+  }
+
+  .sc-autopricing-item-description__upper-row-id,
+  [class*="sc-autopricing-item-description__upper-row-id"] {
+    color: var(--ml-text-muted, #7c8794) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Shipping inbounds (/shipping/inbounds): MELI's sheet pins the product
+     title inside table rows with the full chain `.andes-table .andes-table__body
+     .andes-table__row .inbound-title` (0,4,0) rgba(0,0,0,.45). Repeated class
+     gives (0,5,0). */
+  .inbound-title.inbound-title.inbound-title.inbound-title.inbound-title,
+  .inbound-title.inbound-title.inbound-title.inbound-title span {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* /shipping/inbounds search box: `form.input__search` is a plain white slab
+     260x56 sitting behind `.andes-form-control` (already surface-2). The form
+     itself carries no text, so no contrast audit reports it -- only the
+     screenshot does. Repaint the form, keep the inner field as-is. */
+  form.input__search,
+  .inbounds-search-box form {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* ---- Full withdrawals (/fulfillment/withdrawals) -------------------------
+     MEASURED 2026-12-09: a legacy "withdrawals-view" app, not sc-*. Six light
+     slabs survive, and the authorization-code row is light text on one:
+       .header                      rgb(237,237,237) 1200x90
+       .card-container.token-card   rgb(255,255,255) 1200x68
+       .grid-table__header.search-filters  rgb(255,255,255) 1200x51
+       .grid-table__header undefined      rgb(245,245,245) 1200x32
+       .grid-table__body undefined        rgb(255,255,255) 1200x70
+       .grid-table__footer                rgb(237,237,237) 1200x78
+     The tooltip titles `.andes-tooltip__title` / `__text` stay rgba(0,0,0,.9)
+     even though `.andes-tooltip` is already surface-4. */
+
+  .withdrawals-view .header,
+  .withdrawals-view [class*="card-container"],
+  .withdrawals-view .token-card,
+  .withdrawals-view [class*="grid-table__header"],
+  .withdrawals-view [class*="grid-table__body"],
+  .withdrawals-view [class*="grid-table__footer"],
+  .withdrawals-view [class*="grid-table__"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+  }
+  .withdrawals-view [class*="row__container"],
+  .withdrawals-view [class*="row__container"] p,
+  .withdrawals-view [class*="card-container"] p,
+  .withdrawals-view [class*="card-container"] strong {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Andes tooltip body text keeps MELI's near-black inside a dark popover. */
+  .andes-tooltip__title,
+  .andes-tooltip__text,
+  .andes-tooltip__content .andes-tooltip__title,
+  .andes-tooltip__content .andes-tooltip__text {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Withdrawals header/table titles only surfaced once the slabs went dark:
+     `.header-row__title` rgba(0,0,0,.9) and two unclassed divs at .8. */
+  .withdrawals-view .header-row__title,
+  .withdrawals-view [class*="header-row"],
+  .withdrawals-view [class*="header-row"] div,
+  .withdrawals-view [class*="header-row"] span,
+  .withdrawals-view [class*="header__container"] div:not([class]),
+  .withdrawals-view .header div:not([class]) {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* ---- Catalog suggestions (/catalogo/sugerencias) -------------------------
+     MEASURED 2026-12-09: the whole content area is `.bc-home-layout`
+     rgb(237,237,237) 1250x713, so light text inside it scores 1.05-1.81:
+       .cp-home-search-empty-state__title  rgb(227,232,239) -> 1.05
+       tab spans "Mis sugerencias" / "Explorar catálogo" rgb(169,179,193) -> 1.81
+     Paint the layout, then let everything inside inherit. */
+  [class*="bc-home-layout"],
+  [class*="bc-home"],
+  [class*="cp-home"] {
+    background-color: var(--ml-surface-1, #181c22) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+  }
+  [class*="bc-home"] [class*="tab"],
+  [class*="bc-home"] [class*="title"],
+  [class*="bc-home"] span:not([class]),
+  [class*="cp-home"] [class*="title"],
+  [class*="cp-home"] span:not([class]),
+  .cp-home-search-empty-state__title {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
   }
 
   /* ===== 98-late-fixes.css ===== */
