@@ -342,3 +342,93 @@
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+/* ---- Seller sales views (sc-* omni channels) ------------------------------
+   MEASURED ON /ventas/omni/listado (2026-12-09): the new sales front keeps
+   light chrome on top of the themed page:
+   - `.sc-tab-content` rgb(245,245,245) and `.sc-dashboard-manager`
+     rgb(237,237,237) slabs behind the empty states;
+   - `.sc-empty-view__content` rgb(229,229,229) with our light title on top;
+   - `.sc-stacked-toolbar-container` rgb(245,245,245);
+   - black text pinned on already-dark parts: `h1.page-title-sales__text`
+     rgba(0,0,0,.9) and `.sc-text` rgba(0,0,0,.55). */
+
+.sc-tab-content,
+[class*="sc-tab-content"] {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+}
+
+.sc-dashboard-manager,
+[class*="sc-dashboard-manager"] {
+  background-color: var(--ml-surface-0, #12151a) !important;
+  background-image: none !important;
+}
+
+.sc-empty-view__content,
+[class*="sc-empty-view__content"] {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+}
+
+.sc-empty-view__title,
+.sc-empty-view__description,
+.sc-empty-view__action,
+[class*="sc-empty-view__title"],
+[class*="sc-empty-view__description"] {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.sc-stacked-toolbar-container,
+[class*="sc-stacked-toolbar-container"] {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+}
+
+.page-title-sales__text,
+[class*="page-title-sales__text"],
+.sc-stacked-toolbar-container .sc-text {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Sticky bulk-action bar: `.sc-massive-toolbar-wrapper` is a white slab
+   (rgb(255,255,255)) with light checkbox/label text on top -- invisible
+   text the WCAG audit misses because the label has no own text node. */
+.sc-massive-toolbar-wrapper,
+[class*="sc-massive-toolbar-wrapper"] {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+  border-color: var(--ml-border, #242a33) !important;
+}
+
+.sc-massive-toolbar__status,
+.sc-massive-toolbar__status * {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Pseudo-element sweep on /ventas caught what the audit cannot:
+   - `.sc-stacked-toolbar-container::before/::after` paint rgb(245,245,245)
+     (the light strips at the toolbar edges);
+   - `.andes-checkbox__input::after` draws the checkbox box as a
+     `2px solid rgba(0,0,0,.1)` BORDER (transparent bg): invisible here.
+     The box lives in that border, so color it -- do NOT touch the
+     background (sweeping it to transparent made the box vanish). */
+.sc-stacked-toolbar-container::before,
+.sc-stacked-toolbar-container::after,
+[class*="sc-stacked-toolbar-container"]::before,
+[class*="sc-stacked-toolbar-container"]::after {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+}
+
+.andes-checkbox__input::after,
+[class*="andes-checkbox__input"]::after {
+  border-color: var(--ml-border-strong, #3d4653) !important;
+}
+
+.andes-checkbox__input:checked::after {
+  border-color: var(--ml-blue-fill, #3483fa) !important;
+}
