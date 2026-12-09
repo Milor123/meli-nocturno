@@ -289,3 +289,56 @@
   background-color: var(--ml-surface-2, #1f242c) !important;
   background-image: none !important;
 }
+
+/* ---- Seller questions (sc-*, preguntas-vendedor) -------------------------
+   MEASURED ON /preguntas/vendedor (2026-12-09):
+   1. `.sc-response-time-detail` is a white slab (rgb(255,255,255)) holding
+      the response-time bar chart; its axis labels are light -> 1.23.
+   2. `.sc-label-counter` computes rgba(0,0,0,.55) on the dark page.
+   3. `.nav-header-sellers-help__option` gets rgba(0,0,0,.898) from
+      navigation-desktop-MCO.css (same-origin); our inline rule sets the
+      light color !important on the container -- keep it winning. */
+
+.sc-response-time-detail,
+[class*="sc-response-time-detail"] {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+}
+
+.sc-label-counter,
+[class*="sc-label-counter"] {
+  color: var(--ml-text-muted, #7c8794) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* The dropdown option lives inside [class*="nav-header-sellers-help"],
+   already painted surface-3 + light text; pin the options themselves so
+   navigation-desktop-MCO.css cannot win a cascade round. */
+.nav-header-sellers-help__option,
+[class*="nav-header-sellers-help__option"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.nav-header-sellers-help__option:hover,
+.nav-header-sellers-help__option:focus,
+[class*="nav-header-sellers-help__option"]:hover,
+[class*="nav-header-sellers-help__option"]:focus {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background-color: var(--ml-surface-4, #2e3540) !important;
+}
+
+/* The bar chart keeps black text inside the repainted panel: axis wrappers,
+   <strong> hour ranges ("9 a 18 hs"), empty-state <p> ("Sin preguntas").
+   Everything in this family inherits now. */
+[class*="sc-bar-chart"],
+[class*="sc-bar-chart"] * {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.sc-response-time-detail p,
+[class*="sc-response-time-detail"] p {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
