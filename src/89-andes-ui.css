@@ -270,6 +270,18 @@ main {
   background-image: none !important;
   border-color: var(--ml-border-subtle, #242a33) !important;
 }
+/* BUT the substring match above also hits `andes-ui-list__item-actionable`:
+   an EMPTY, absolutely-positioned <button> that covers its whole row (714x52)
+   with z-index 1 and is meant to be transparent -- on /ayuda our opaque paint
+   made it cover the FAQ titles and every row looked empty. A contrast audit
+   CANNOT see this: the text colour is correct, it is just painted UNDER the
+   button. elementsFromPoint exposed it (button first, span second). Keep the
+   button transparent; hover feedback belongs to the list item itself. */
+.andes-ui-list__item-actionable,
+[class*="andes-ui-list__item-actionable"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
 /* The radio dots are white circles by default: they read as holes punched in
    the dark panel. The card colour is what an unchecked radio should look like. */
 .andes-ui-radio__outer-circle,

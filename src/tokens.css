@@ -63,3 +63,32 @@
   --ml-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.6);
   --ml-img-dim: 0.88; /* brightness applied to product photos           */
 }
+
+/* ---- Andes design-system semantic variables (help hub and friends) ------
+   MEASURED ON /ayuda (2026-11-26): the support-home-hub sheet defines
+     --andes-color-text-primary / -secondary / -disabled as
+     rgba(0,0,0,.9) / .55 / .25  and
+     .andes-ui-typography--color-primary { color: var(--andes-color-text-primary) !important }
+   so those titles painted BLACK on our surfaces and were invisible. The
+   rule carries `!important`, which beats every color rule we write, and the
+   var is defined on html/body by the hub -- a plain `:root` remap LOSES the
+   cascade (verified: :root override did not change the computed color).
+
+   Fix at the SOURCE: re-declare the semantic text/icon vars with
+   `!important` on `html *`. `html { ... !important }` is NOT enough: the hub
+   re-declares these vars on intermediate containers (verified by walking the
+   ancestor chain -- the value flips from my light value back to black at
+   `.andes-ui-list` / `.page-content` level), and a descendant's own
+   declaration beats an inherited one regardless of `!important`. A universal
+   selector with `!important` wins everywhere. Brand colors, fills and the
+   `-on-fill` variants are deliberately NOT touched -- they exist precisely
+   for content on brand fills. */
+html * {
+  --andes-color-text-primary: var(--ml-text-primary, #e3e8ef) !important;
+  --andes-color-text-primary-static: var(--ml-text-primary, #e3e8ef) !important;
+  --andes-color-text-secondary: var(--ml-text-secondary, #a9b3c1) !important;
+  --andes-color-text-disabled: var(--ml-text-disabled, #5a6472) !important;
+  --andes-color-icon-primary: var(--ml-text-primary, #e3e8ef) !important;
+  --andes-color-icon-secondary: var(--ml-text-secondary, #a9b3c1) !important;
+  --andes-color-icon-disabled: var(--ml-text-disabled, #5a6472) !important;
+}
