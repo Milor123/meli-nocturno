@@ -663,3 +663,36 @@ form.input__search,
   color: var(--ml-text-secondary, #a9b3c1) !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+/* ---- Video creator (/video/creator -> /video/creator/listing) -----------
+   MEASURED 2026-12-09: the page backgrounds are already dark, but the whole
+   `clip-*` family and its `heading` helpers keep MELI's near-black text:
+     .heading.heading-title            rgba(0,0,0,.8)
+     .clips-onboarding__heading        rgba(0,0,0,.9)
+     .heading.heading-title.clip-benefit__title  rgba(0,0,0,.8)
+     .clip-benefit__description        rgba(0,0,0,.9)
+   All 8 measured nodes score 1.23 on rgb(24,28,34). */
+[class*="clip-benefit"],
+[class*="clips-onboarding"],
+[class*="clip-"] .heading,
+[class*="clip-"] [class*="heading"],
+[class*="clip-"] [class*="title"],
+[class*="clip-"] [class*="description"],
+[class*="clip-"] p,
+[class*="clip-"] span:not([class]) {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="clip-"] [class*="description"],
+[class*="clip-"] p {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+}
+
+/* "Mis videos" sits OUTSIDE any `.clip-*` ancestor: it is a bare
+   `.heading.heading-title` at rgba(0,0,0,.8). Repeated class gives (0,4,0)
+   so it also survives the seller-hub's own sheet adding modifiers. */
+.heading.heading-title.heading-title.heading-title,
+[class*="clip-"] .heading.heading-title {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
