@@ -3542,6 +3542,20 @@ main {
   -webkit-text-fill-color: currentColor !important;
 }
 
+/* `--andes-color-text-primary` is remapped to a light token, which is right
+   for text on our dark surfaces but WRONG inside a filled Andes badge/chip:
+   MELI's `.andes-ui-badge` paints the fill and expects the light
+   `--andes-color-text-on-fill` on top. Restore it for badge content only. */
+.andes-ui-badge__content,
+[class*="andes-ui-badge__content"],
+.andes-ui-badge__content .andes-ui-typography,
+[class*="andes-ui-badge"] [class*="andes-ui-typography"],
+.andes-ui-pill__content,
+[class*="andes-ui-pill__content"] {
+  color: var(--andes-color-text-on-fill, #ffffff) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
 /* ===== 90-account.css ===== */
 /* ============================================================================
    90-account.css — seller hub (vendedores.mercadolibre.com.co), my account,
