@@ -1066,3 +1066,88 @@ div:has(> [class*="metrics-amount-container"]) {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+/* ---- Learning central (/aprender) --------------------------------------
+   MEASURED 2026-12-09: its own shell, not the seller sidebar. Two light
+   slabs: `.header-new` rgb(255,255,255) 1908x56 and a
+   `.sc-carousel-snapped__banner-badge`; plus near-black text:
+     span "Espanol" (language switcher)     rgba(0,0,0,.9)
+     .sc-carousel-snapped__numbered-slide-number  rgba(0,0,0,.1)
+     .footer-item-copyright                 rgb(0,0,0)
+     p "#LoMejorEstaLlegando"               rgba(0,0,0,.55)
+   NB: do not theme `.sc-carousel-snapped__banner-badge` to a dark fill if a
+   product image sits behind it; here it is a white badge over the shell. */
+.header-new,
+[class*="header-new"] {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  border-color: var(--ml-border) !important;
+}
+[class*="header-new"] [class*="link"],
+[class*="header-new"] a,
+[class*="sc-carousel-snapped"] [class*="numbered-slide"],
+[class*="sc-carousel-snapped"] [class*="title"],
+[class*="sc-carousel-snapped"] p,
+[class*="sc-carousel-snapped"] span:not([class]),
+.footer-item-copyright,
+[class*="footer-item"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="footer-item"] [class*="legal"],
+[class*="footer-item"] p {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+}
+/* The white badge over the carousel is a label, not a surface. */
+[class*="sc-carousel-snapped__banner-badge"] {
+  background-color: var(--ml-surface-3, #262c35) !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* /aprender shell, second pass: the three remaining nodes live in
+   `nav-logo-title` (inside .header-new), `su-language-selector__trigger-content`
+   (inside an .andes-dropdown) and `footer-social-container` inside
+   `.footer.nav-footer` inside `.sc-home`. */
+[class*="header-new"] [class*="nav-logo-title"],
+[class*="nav-logo-title"],
+[class*="su-language-selector__trigger-content"],
+[class*="andes-dropdown__display-values"],
+[class*="footer-social-container"],
+[class*="footer-social-container"] p,
+.footer.nav-footer,
+[class*="sc-home"] [class*="footer"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="footer-social-container"],
+[class*="sc-home"] [class*="footer"] span:not([class]),
+[class*="sc-home"] [class*="footer"] p {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+}
+
+/* The logo wordmark is pinned by `.header-new .nav-logo span` (0,2,1) with a
+   plain declaration, so an `!important` two-class selector is enough; the
+   earlier [class*="header-new"] [class*="nav-logo-title"] form never matched
+   because the class is `nav-logo-title` on the SPAN itself, not an ancestor. */
+.header-new .nav-logo span,
+.header-new .nav-logo-title,
+.nav-logo .nav-logo-title,
+[class*="header-new"] .nav-logo span,
+[class*="header-new"] [class*="logo-title"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* OWN REGRESSION on /aprender: the hero is MELI's yellow brand band, and our
+   global Andes typography remap turned its headings into light text
+   (rgb(227,232,239) on yellow -> unreadable). This band is intentionally
+   light, so the text on it must stay dark ink. */
+[class*="sc-home-header-login"] [class*="title"],
+[class*="sc-home-header-login"] [class*="subtitle"],
+[class*="sc-home-header-login-title"],
+[class*="sc-home-header-login-subtitle"] {
+  color: #1a1a1a !important;
+  -webkit-text-fill-color: currentColor !important;
+}
