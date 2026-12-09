@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Meli Nocturno
 @namespace    https://github.com/Milor123/meli-nocturno
-@version      1.0.14
+@version      1.0.15
 @description  Comfortable dark mode for MercadoLibre in all 18 countries. Neutral blue-grey surfaces (never pure black), off-white text (never pure white), brand colours and product photos kept intact. Token-based, so it survives MELI redesigns.
 @author       Milor123
 @license      MIT
@@ -5173,6 +5173,44 @@
   [class*="nav-header-sellers-action"],
   [class*="nav-seller-assistant"] {
     color: var(--ml-text-primary) !important;
+  }
+
+  /* ---- Seller hub sidebar icons (vendedores.mercadolibre.com.co) -----------
+     MEASURED ON /resumen (2026-12-09): every sidebar row icon is an inline
+     <svg fill="none"> whose <path> carries a PRESENTATION ATTRIBUTE
+     fill="#000" (some #1a1a1a). Presentation attributes lose to CSS only when
+     a CSS rule actually paints the path; with no rule, black wins and the icon
+     is invisible on --ml-surface-1. The active row (Resumen) already computed
+     blue via an existing rule, so a plain currentColor sweep is safe and keeps
+     MELI's accent. Brand glyphs (yellow sparkle #ffe600, blue #3483fa) carry
+     their own fills and are unaffected because we only target the svg box. */
+  [class*="nav-sidebar"] a svg path,
+  [class*="nav-sidebar"] button svg path,
+  [class*="nav-sidebar"] svg path[fill="#000"],
+  [class*="nav-sidebar"] svg path[fill="#1a1a1a"] {
+    fill: currentColor !important;
+  }
+
+  /* ---- Seller assistant card (top of the sidebar) -------------------------
+     .nav-seller-assistant__card computes background rgb(245,245,245) -- MELI's
+     light-theme card -- while our rule paints the label --ml-text-primary,
+     so the card reads as an empty white box (ratio 1.13). On :hover MELI
+     paints the background white again and the label turns white: "asistente"
+     disappears entirely. Repaint idle AND hover with surface tones; hover is
+     defended by repeating the class (MELI's hover rules sit on a sheet we
+     cannot read and repeat-of-class is our standing answer to that). */
+  .nav-seller-assistant__card,
+  [class*="nav-seller-assistant__card"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    border-color: var(--ml-border, #2f3742) !important;
+  }
+  .nav-seller-assistant__card:hover,
+  .nav-seller-assistant__card.nav-seller-assistant__card:hover,
+  [class*="nav-seller-assistant__card"]:hover,
+  [class*="nav-seller-assistant__card"][class*="nav-seller-assistant__card"]:hover {
+    background-color: var(--ml-surface-3, #262c35) !important;
+    background-image: none !important;
   }
   .nav-header-sellers-help__tail,
   .nav-header-sellers-help__options,
