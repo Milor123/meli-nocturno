@@ -207,3 +207,56 @@
 [class*="andes-charts"] svg rect[fill="#fff"] {
   fill: var(--ml-surface-2, #1f242c) !important;
 }
+
+/* ---- "Publicar" hub (syi / cw-*) -----------------------------------------
+   MEASURED ON /publicar/bomni (2026-12-09): the publish flow keeps its own
+   light chrome inside the dark page:
+
+   1. `.runtime-page.omni-list` carries `background-image:
+      linear-gradient(rgb(245,245,245) 296px, ...)` -- a gradient beats
+      background-color, so the classic "background-image: none" companion
+      rule is mandatory here.
+   2. `.cw-search-bar-wrapper` is a plain rgb(245,245,245) slab behind the
+      search card, and `.cw-search-bar__input-wrapper` is white.
+   3. Dark text inside the darkened card: `__action-button`
+      (rgba(0,0,0,.9) "Buscar por foto/codigo"), `__animated-placeholder`
+      (rgba(0,0,0,.45)), `__policy` + `.meli-policy__link` (inherit the
+      wrapper's light grey). All inherit from the wrapper once it is repainted. */
+
+.runtime-page.omni-list,
+[class*="runtime-page"][class*="omni-list"] {
+  background-image: linear-gradient(var(--ml-surface-1, #181c22), var(--ml-surface-1, #181c22)) !important;
+}
+
+.cw-search-bar-wrapper,
+[class*="cw-search-bar-wrapper"] {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+}
+
+.cw-search-bar__input-wrapper,
+[class*="cw-search-bar__input-wrapper"] {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+}
+
+.cw-search-bar__action-button,
+[class*="cw-search-bar__action-button"],
+.cw-search-bar__animated-placeholder,
+[class*="cw-search-bar__animated-placeholder"],
+.cw-search-bar__policy,
+[class*="cw-search-bar__policy"],
+.meli-policy__link,
+[class*="meli-policy__link"] {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Vertical tabs bar ("Productos / Vehículos / Inmuebles / Servicios"):
+   `.verticals-selector` is a white slab; tabs are transparent so their
+   labels sat on white (ratio 1.23). */
+.verticals-selector,
+[class*="verticals-selector"]:not([class*="__label"]):not([class*="__tab"]):not([class*="__header"]) {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+}
