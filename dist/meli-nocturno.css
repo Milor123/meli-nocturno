@@ -6076,6 +6076,58 @@ form.input__search,
   -webkit-text-fill-color: currentColor !important;
 }
 
+/* `page-heading__*` is the seller hub's generic page-title primitive (used on
+   Canal de difusion, billing, reputation...). MELI pins rgba(0,0,0,.9). */
+.page-heading__title,
+[class*="page-heading"] [class*="title"],
+[class*="page-heading__subtitle"],
+[class*="page-heading"] p {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="page-heading__subtitle"] {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+}
+
+/* ---- Marketing central (/marketing/resumen) ----------------------------
+   MEASURED 2026-12-09: `.ui-marketing-central-metrics` is a rgb(245,245,245)
+   slab 392x381 holding Andes typography cards ("Descuento por porcentaje",
+   "Descuento por cantidad"...) at 1.23 / 2.12. The rest of the layout is
+   already dark. `.andes-thumbnail-container` stays light on purpose (thumb
+   plate). */
+[class*="ui-marketing-central-metrics"],
+[class*="ui-marketing-central-metrics"] [class*="andes-card"],
+[class*="ui-marketing-central-metrics"] [class*="container"] {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+}
+[class*="ui-marketing-central"] .andes-typography,
+[class*="ui-marketing-central-metrics"] .andes-typography,
+[class*="ui-marketing-central"] [class*="title"],
+[class*="ui-marketing-central"] p {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="ui-marketing-central"] .andes-typography--type-body,
+[class*="ui-marketing-central"] [class*="description"] {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+}
+
+/* Same panel, second namespace: the metric cards themselves are
+   `marketing-central-metrics__*` (no `ui-` prefix). Their labels stay
+   rgb(169,179,193) on a still-light rgb(245,245,245) card, and the delta
+   indicator is rgba(0,0,0,.25). */
+[class*="marketing-central-metrics"]:not([class*="__indicator"]) {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+}
+.marketing-central-metrics__indicator,
+[class*="marketing-central-metrics__indicator"] {
+  color: var(--ml-text-muted, #7c8794) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
 /* ===== 98-late-fixes.css ===== */
 /* ============================================================================
    98-late-fixes.css — third verification pass.
