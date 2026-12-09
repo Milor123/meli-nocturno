@@ -5883,6 +5883,48 @@ form.input__search,
   -webkit-text-fill-color: currentColor !important;
 }
 
+/* ---- Promotions tab (/publicaciones/listado/promos) ---------------------
+   MEASURED 2026-12-09: `div.empty-view.empty-view--promotions-unavailable`
+   is a single rgb(229,229,229) slab 1200x720; the Andes empty-state inside
+   it inherits the light secondary color -> 1.68, and its CTA at 2.89. */
+.empty-view,
+[class*="empty-view"] {
+  background-color: var(--ml-surface-1, #181c22) !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+}
+[class*="empty-view"] .andes-empty-state__title,
+[class*="empty-view"] .andes-empty-state__description,
+[class*="empty-view"] [class*="andes-empty-state"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="empty-view"] .andes-button__content,
+[class*="empty-view"] .andes-button__text,
+[class*="empty-view"] [class*="andes-button"] span {
+  color: var(--ml-blue, #5b9bff) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* `/publicaciones/listado/promos` listing toolbar: `.sc-list-navbar` is a
+   1200x60 rgb(237,237,237) band above the empty state, and its left block
+   plus the results counter keep rgba(0,0,0,.25). */
+.sc-list-navbar,
+.sc-list-navbar.sc-list-navbar,
+[class*="sc-list-navbar"]:not([class*="__"]),
+[class*="sc-list-navbar__link-divider"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+}
+.sc-list-navbar-left,
+.sc-list-navbar-right__results-quantity,
+[class*="sc-list-navbar-left"],
+[class*="sc-list-navbar"] [class*="results-quantity"] {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
 /* ===== 98-late-fixes.css ===== */
 /* ============================================================================
    98-late-fixes.css — third verification pass.
