@@ -54,3 +54,5 @@ dist/find-offers.js
 dist/show-all.js
 dist/light-surf.js
 dist/checkout-diag.js
+dist/trash*.js
+dist/lowp.js

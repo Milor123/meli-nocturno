@@ -709,6 +709,28 @@ footer[role="contentinfo"] {
   -webkit-text-fill-color: inherit !important;
 }
 
+/* ---- Cart v2 remove icon: `cl-item-card__remove-icon` ------------------
+   MEASURED ON /gz/cart/v2 (2026-11-26): MELI's own sheet
+   (t-frontend/v3-index.desktop.css) pins
+     .cl-item-card__remove-icon { color: rgba(0,0,0,.55) }
+   and the icon is a <svg fill="none"><use href="#delete_bin"> whose symbol
+   paths carry fill="currentColor" -- so the visible colour IS `color`, and
+   near-black on our surface made the bin invisible. `fill="none"` on the
+   <svg> is NOT what hides it; the paths override it.
+
+   The button around it is `.andes-button--mute`, which our theme already
+   themes, so only the icon needed its own colour. */
+.cl-item-card__remove-icon,
+[class*="cl-item-card__remove-icon"] {
+  color: var(--ml-text-muted, #7c8794) !important;
+  -webkit-text-fill-color: var(--ml-text-muted, #7c8794) !important;
+}
+.cl-item-card__remove:hover .cl-item-card__remove-icon,
+[class*="cl-item-card__remove"]:hover [class*="remove-icon"] {
+  color: var(--ml-red, #ff6b7a) !important;
+  -webkit-text-fill-color: var(--ml-red, #ff6b7a) !important;
+}
+
 /* ===== 30-text.css ===== */
 /* ============================================================================
    30-text.css — text colours, derived from the measured census.
