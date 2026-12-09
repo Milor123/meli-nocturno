@@ -5958,6 +5958,76 @@ form.input__search,
   -webkit-text-fill-color: currentColor !important;
 }
 
+/* ---- Product Ads admin (/publicidad/resumen-anunciante -> campaigns) ----
+   MEASURED 2026-12-09: the "coach" challenge strip is a whole light island:
+     .coach-challenges-header     rgb(245,245,245) 1200x76
+     .coach-challenges-carousel   rgb(245,245,245) 1200x198
+     .coach-challenge--completed / --locked  rgb(237,237,237) 275x182
+     .coach-challenge--unlocked   rgb(255,255,255) 275x182
+   Its header title scores 1.13 and the progress quantity 2.93.
+   Separately, Andes message titles / list items / campaign labels keep the
+   near-black text, and `.andes-button__text` "Filtrar" is rgba(0,0,0,.9). */
+[class*="coach-challenge"],
+[class*="coach-challenge"] [class*="title"],
+[class*="coach-challenge"] [class*="quantity"],
+[class*="coach-challenge"] [class*="label"],
+[class*="coach-challenge"] p,
+[class*="coach-challenge"] span:not([class]) {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="coach-challenge"] [class*="quantity"] {
+  color: var(--ml-green, #34d17a) !important;
+}
+
+.andes-message__title,
+.andes-message__description,
+[class*="campaigns-comparison"] [class*="label"],
+[class*="campaigns-chart"] [class*="helper"],
+[class*="campaigns-"] [class*="helper-text"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="campaigns-chart"] [class*="helper"] {
+  color: var(--ml-text-muted, #7c8794) !important;
+}
+/* Any Andes list item inside the ads admin keeps near-black text. */
+[class*="andes-message"] li,
+[class*="andes-message"] li span {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+/* "Filtrar" is a GHOST button: MELI leaves its text rgba(0,0,0,.9) on our
+   surface. Do NOT widen this to every campaigns button -- the filled blue
+   "Crear campana" needs its light text (measured 2.95 when overridden). */
+[class*="campaigns"] .andes-button--ghost .andes-button__text,
+[class*="campaigns"] .andes-button--ghost .andes-button__content,
+[class*="campaigns"] .andes-button--quiet .andes-button__text,
+[class*="campaigns"] .andes-button--quiet .andes-button__content,
+[class*="campaigns"] .andes-button--secondary .andes-button__text,
+[class*="campaigns"] .andes-button--secondary .andes-button__content,
+/* These two live on `ml-campaigns-*`, not `campaigns-*`: plain text buttons
+   sitting on our dark surface, so they must inherit the light text. */
+.ml-campaigns-table-filter__floating-menu-button .andes-button__text,
+.ml-campaigns-table-massive-actions__selector-button .andes-button__text,
+.ml-transparent-button .andes-button__text,
+.ml-transparent-button .andes-button__content {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* `.live-monitor-button` is a raw rgb(255,255,255) pill in the ads admin. */
+.live-monitor-button,
+[class*="live-monitor-button"] {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: var(--ml-border-strong) !important;
+}
+
 /* ===== 98-late-fixes.css ===== */
 /* ============================================================================
    98-late-fixes.css — third verification pass.
