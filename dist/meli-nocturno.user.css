@@ -6060,6 +6060,54 @@
     border-color: var(--ml-border-strong) !important;
   }
 
+  /* ---- My Page editor (/mi-pagina/resumen -> /mi-pagina/editor) ----------
+     MEASURED 2026-12-09: the site editor is a light-only tool. Four slabs:
+       .site-editor-toolbar             rgb(255,255,255) 1912x62
+       .site-editor__switcher-mobile    rgb(255,255,255) 38x38
+       .sidebar                         rgb(255,255,255) 300x935
+       .ui-ms-information-card__container rgb(237,237,237) 300x167
+     Inside them `.ui-ms-information-card__title` (rgba(0,0,0,.9)) and
+     `.draggable-item__component-name` (light text) both score 1.23. */
+  .site-editor-toolbar,
+  [class*="site-editor-toolbar"],
+  .site-editor__switcher-mobile,
+  [class*="site-editor__switcher"],
+  [class*="ui-ms-layout-editor"] .sidebar,
+  [class*="ui-ms-layout-editor"] [class*="sidebar"],
+  .layout__float > .sidebar,
+  [class*="ui-ms-information-card"] {
+    background-color: var(--ml-surface-2, #1f242c) !important;
+    background-image: none !important;
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    border-color: var(--ml-border) !important;
+  }
+  [class*="site-editor-toolbar"] [class*="title"],
+  [class*="site-editor"] .sidebar [class*="name"],
+  [class*="draggable-item"] [class*="name"],
+  [class*="draggable-item"],
+  [class*="ui-ms-information-card"] [class*="title"],
+  [class*="ui-ms-information-card"] [class*="period"],
+  [class*="ui-ms-information-card"] p {
+    color: var(--ml-text-primary, #e3e8ef) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  [class*="ui-ms-information-card"] [class*="period"] {
+    color: var(--ml-text-secondary, #a9b3c1) !important;
+  }
+
+  /* Inside the My Page editor sidebar several labels are bare <p>/<span> with
+     no class, so no class-scoped rule can reach them: inherit from the now-dark
+     panel instead of MELI's rgba(0,0,0,.9). */
+  [class*="ui-ms-layout-editor"] .sidebar p,
+  [class*="ui-ms-layout-editor"] .sidebar span,
+  [class*="ui-ms-layout-editor"] .sidebar div:not([class]),
+  [class*="ui-ms-layout-editor"] .sidebar li,
+  .layout__float > .sidebar p,
+  .layout__float > .sidebar span {
+    color: var(--ml-text-secondary, #a9b3c1) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
   /* ===== 98-late-fixes.css ===== */
   /* ============================================================================
      98-late-fixes.css — third verification pass.
