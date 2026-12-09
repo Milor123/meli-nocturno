@@ -866,3 +866,32 @@ form.input__search,
   color: var(--ml-text-muted, #7c8794) !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+/* ---- Reputation (/reputacion) ------------------------------------------
+   MEASURED 2026-12-09: no light slabs (0 near-white), but 23 text nodes at
+   1.15-1.23. This page has its own small design system: thermometer__*,
+   variable__*, period__*, title__page--cbt, guarantee-available__*,
+   requirements__*, learn__reputation--*. Titles are rgba(0,0,0,.9) and
+   supporting text rgba(0,0,0,.55). */
+.title__page--cbt,
+[class*="title__page"],
+.title__section,
+[class*="thermometer__"],
+[class*="variable__"],
+[class*="period__"],
+[class*="guarantee-available__"],
+[class*="requirements__header"],
+[class*="learn__reputation"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[class*="thermometer__subtitle"],
+[class*="period__subtitle"],
+[class*="variable__name"],
+[class*="variable__quantity"],
+[class*="variable__description"],
+[class*="title__section"],
+[class*="learn__reputation--card--content"],
+[class*="guarantee-available__subtitle"] {
+  color: var(--ml-text-secondary, #a9b3c1) !important;
+}
