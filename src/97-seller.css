@@ -260,3 +260,32 @@
   background-color: var(--ml-surface-2, #1f242c) !important;
   background-image: none !important;
 }
+
+/* ---- Seller news feed (sc-news-*, supply-cdn-fe/news-index) -------------
+   MEASURED ON /novedades (2026-12-09): the news sheet pins
+   `.sc-news { color: rgb(102,102,102) }` and
+   `.sc-news .sc-news-title { color: rgba(0,0,0,.8) }`, plus
+   `.sc-news-notice-fromDate` computes rgba(0,0,0,.45): black text on our
+   dark cards. And `.sc-news-fallback` is a light slab rgb(226,226,226)
+   carrying our light title/description on top (ratio 1.05). */
+
+.sc-news,
+[class*="sc-news"] {
+  color: var(--ml-text-primary, #e3e8ef) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.sc-news-title,
+.sc-news-notice-fromDate,
+.sc-news-notice-content,
+[class*="sc-news-title"],
+[class*="sc-news-notice-fromDate"] {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.sc-news-fallback,
+[class*="sc-news-fallback"] {
+  background-color: var(--ml-surface-2, #1f242c) !important;
+  background-image: none !important;
+}
